@@ -1,0 +1,38 @@
+maxClickers = findMaxClickers(clicks,clickers);
+		clickerCostMax = Math.round(15 * ((Math.pow(1.15,(clickers+maxClickers))-Math.pow(1.15,clickers))/0.15));
+		$('#clickerBuyOne').qtip('option', 'content.text', 'Cost: '+clickerCost);
+		$('#clickerBuyTen').qtip('option', 'content.text', 'Buy 10 for: '+clickerCostTen);
+		$('#clickerBuyMax').qtip('option', 'content.text', 'Buy '+ maxClickers +' for: '+clickerCostMax);
+	}
+
+	function update() {
+		document.getElementById("total_clicks").innerHTML = 	Number((clicks).toFixed(1));
+		document.getElementById("clickers").innerHTML = Number((clickers).toFixed(1));
+		document.getElementById("clickerCPS").innerHTML = Number((clickers*0.1).toFixed(1));
+	}
+	
+	var czech = setInterval(check, 50)
+	
+	function check() {
+		if(timer) {
+			animate = setInterval(animateBar, 1000);
+			window.clearInterval(czech);
+		}
+	}
+	
+	
+	function animateBar()
+	{
+		$('#status').animate({width:'100%'},1000);
+		$('#status').animate({width:'0%'},0);
+		clicks += clickers*0.1
+		update();
+	}
+	
+	function findMaxClickers(c,a) {
+		var x = ((0.15 * c)/15)+Math.pow(1.15,a);
+		var y = Math.log(x) / Math.log(1.15);
+		y -= a;
+		return Math.floor(y);
+	}
+});
